@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>נותני שירות ועסקים במטולה</title>
+<meta name="claude:search" content="מדריך קהילתי של נותני שירות ועסקים במטולה, בעברית ומימין לשמאל. כרטיס עם תמונה לכל נותן שירות, חיפוש וסינון לפי תחום, וכפתורי וואטסאפ וטלפון. בגוונים טבעיים רכים של מרווה, אבן ושמנת, עם רשימה של המקומות שפתוחים עכשיו במטולה לפי שעות הפתיחה, וכפתור הצטרפות לנותני שירות. לצד מי שנרשם מופיעים גם מקומות אירוח מהרשת, מסומנים בנפרד.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&display=block">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f3ec,#1a1c18);--card:light-dark(#fdfbf7,#24271f);--ink:light-dark(#2f3529,#ece8de);--mute:light-dark(#6f7466,#b3b2a4);
+--line:light-dark(#e4ded2,#34382d);--forest:#3d4a37;--forest2:#6b7f5e;--lime:#b9c7a0;--green:#6b8a5e;--chip:light-dark(#f0ece3,#2c3026);
+--pink:light-dark(#f1e4d8,#4a3a2c);--pinkink:light-dark(#8a5d3f,#e7c9ad);
+--hero1:light-dark(#f7f3ea,#1f221c);--hero2:light-dark(#e3e6d6,#2c3326);--hink:light-dark(#2f3529,#f1ede4);--hmute:light-dark(#5f6656,#c4c2b4);--hill:light-dark(#d5dcc4,#323a2c);--soft:light-dark(#e9ecdf,#2b3126)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.ms{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;font-size:20px;line-height:1;display:inline-block;direction:ltr;-webkit-font-feature-settings:"liga";font-feature-settings:"liga";overflow:hidden;width:1em;flex:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+/* hero */
+header{background:linear-gradient(165deg,var(--hero1) 0%,var(--hero2) 100%);color:var(--hink);position:relative;overflow:hidden}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none}
+.brand svg{width:46px;height:46px;flex:none}
+.brand b{color:var(--green)}
+.brand small{display:block;font-weight:500;font-size:13px;color:var(--hmute)}
+.navlink{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--hink) 25%,transparent);background:color-mix(in srgb,var(--card) 60%,transparent);text-decoration:none;font-weight:500;font-size:15px;min-height:44px}
+.navlink:hover{background:var(--card)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center;padding:18px 0 90px;position:relative;z-index:1}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.05;margin:0 0 14px;font-weight:800}
+h1 span{color:var(--green);display:block}
+.lead{color:var(--hmute);font-size:17px;max-width:34em;margin:0 0 22px}
+.ctas{display:grid;gap:12px;max-width:520px}
+.join{display:flex;align-items:center;justify-content:center;gap:10px;padding:16px 20px;border-radius:16px;background:var(--green);color:#fdfbf7;font-weight:700;font-size:18px;text-decoration:none;box-shadow:0 6px 18px #4a5a3f26}
+.join:hover{background:#5d7a51}
+.join small{font-weight:500;font-size:14px;opacity:.85}
+.open{display:flex;align-items:center;justify-content:center;gap:10px;padding:14px 18px;border-radius:16px;background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:700;text-decoration:none}
+.stats{display:flex;gap:28px;margin-top:26px}
+.stats div{display:grid}
+.stats b{font-size:30px;font-weight:800;line-height:1.1}
+.stats span{color:var(--hmute);font-size:14px}
+.now{background:var(--card);color:var(--ink);border-radius:26px;padding:18px 18px 14px;box-shadow:0 14px 40px #3d4a3714;border:1px solid var(--line)}
+.now-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.now-h h2{margin:0;font-size:22px;line-height:1.2;display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:#7a9a6a;box-shadow:0 0 0 4px #7a9a6a30;flex:none}
+.clock{font-size:14px;color:var(--mute)}
+.now ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:2px}
+.now li{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line)}
+.now li:last-child{border-bottom:0}
+.now li .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--soft);color:var(--green)}
+.now li .ic .ms{font-size:20px}
+.now li .nm{flex:1;display:grid;line-height:1.25}
+.now li .nm b{font-weight:700}
+.now li .nm span{font-size:13px;color:var(--mute)}
+.st{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;background:var(--soft);color:#4e6b44}
+.st.soon{background:light-dark(#f3e9da,#3e3527);color:light-dark(#8a6a40,#e2c9a0)}
+.now .sub{margin:12px 0 0;font-size:14px;font-weight:700;color:var(--mute)}
+.now .src{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:13px;color:var(--mute)}
+.now .src a{color:var(--green);font-weight:700}
+.now .none{color:var(--mute);margin:10px 0}
+.hills{position:absolute;inset:auto 0 0 0;height:120px;width:100%;z-index:0}
+/* toolbar */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{padding-top:12px;padding-bottom:10px}
+.search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 14px;min-height:48px}
+.search input{flex:1;border:0;background:none;color:inherit;font:inherit;font-size:16px;outline:none;min-height:46px}
+.search:focus-within{outline:2px solid var(--green);outline-offset:1px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--forest2);border-color:var(--forest2);color:#fff}
+.chip .n{font-size:12px;opacity:.7}
+.chip:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+/* grid */
+main .wrap{padding-top:22px;padding-bottom:40px}
+.count{color:var(--mute);margin:0 0 14px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
+.card{background:var(--card);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 2px 0 var(--line),0 8px 20px #3d4a370c;border:1px solid var(--line)}
+.media{position:relative;aspect-ratio:4/3;overflow:hidden;background:#4b5543;cursor:pointer;border:0;padding:0;display:block;width:100%}
+.media .bgi{position:absolute;inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);object-fit:cover;filter:blur(18px) brightness(.9) saturate(.8);transform:scale(1.05)}
+.media .fg{position:relative;width:100%;height:100%;object-fit:contain}
+.media.ph{display:grid;place-items:center;color:#fff}
+.media.ph .ms{font-size:84px;opacity:.95;width:auto}
+.media.ph:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 15%,#ffffff33,transparent 60%)}
+.pill{position:absolute;top:12px;inset-inline-start:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;background:var(--pink);color:var(--pinkink);font-size:13px;font-weight:700}
+.pill:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.more-imgs{position:absolute;bottom:10px;inset-inline-end:10px;z-index:2;background:#000000a0;color:#fff;border-radius:999px;padding:2px 9px;font-size:13px}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h3{margin:0;font-size:19px;line-height:1.25;font-weight:700}
+.desc{margin:0;color:var(--mute);font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.meta span,.meta a{display:inline-flex;align-items:center;gap:5px;background:var(--chip);border-radius:10px;padding:4px 9px;font-size:13px;text-decoration:none;max-width:100%}
+.meta .ms{font-size:16px}
+.meta .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acts{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+.btn{flex:1 1 120px;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border-radius:12px;padding:8px 12px;font:inherit;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btn.wa{background:#5f8a62;border-color:#5f8a62;color:#fdfbf7}
+.btn.call bdi{font-weight:500}
+.btn.det{flex:0 0 auto;padding-inline:12px}
+.web{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--mute);background:var(--chip);border:1px dashed var(--line);border-radius:999px;padding:2px 9px;align-self:flex-start}
+.web .ms{font-size:15px}
+.note{display:flex;gap:10px;align-items:flex-start;background:var(--soft);border-radius:16px;padding:12px 14px;margin:0 0 16px;font-size:14px;color:var(--ink)}
+.note a{color:var(--green);font-weight:700}
+.empty{text-align:center;padding:50px 10px;color:var(--mute)}
+/* join band + footer */
+.band{background:var(--soft);color:var(--ink)}
+.band .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding-top:34px;padding-bottom:34px}
+.band h2{margin:0 0 6px;font-size:clamp(24px,4vw,34px);line-height:1.1}
+.band p{margin:0;color:var(--mute)}
+footer{background:var(--bg);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;padding-top:18px;padding-bottom:22px;align-items:center}
+footer a{color:var(--green)}
+/* detail sheet */
+.ov{position:fixed;inset:0;background:#000000a6;z-index:20;display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.sheet{background:var(--card);width:min(720px,100%);max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:0 0 20px}
+@media(min-width:760px){.ov{align-items:center}.sheet{border-radius:24px}}
+.sh-top{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;background:var(--card);border-bottom:1px solid var(--line);z-index:1}
+.sh-top h2{margin:0;font-size:20px;line-height:1.2}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--chip);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 16px 0}
+.gal img{flex:none;width:100%;max-height:62vh;object-fit:contain;border-radius:14px;background:#4b5543;scroll-snap-align:center}
+.sh-body{padding:14px 16px;display:grid;gap:12px}
+.sh-body p{margin:0;white-space:pre-line}
+.sh-body .lbl{font-weight:700;font-size:14px;color:var(--mute);margin-bottom:2px}
+.sh-body a{color:var(--green);overflow-wrap:anywhere}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding-bottom:70px}.band .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.navlink .t{display:none}.navlink{padding:9px 12px}.stats{gap:20px}}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <span class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#7d9670"/><path d="M5 36 17 17l6 8 6-12 14 23z" fill="#f6f3ec"/><path d="M26 18.5 29 13l3.6 6.4-2.2-.9-1.5 1.6-1.4-1.8z" fill="#7d9670" opacity=".5"/><path d="M5 36c8-4 14-4 20-1s12 3 18-1v10H5z" fill="#c9d3b2"/><circle cx="37" cy="12" r="4" fill="#e8c98e"/></svg><span>מטולה <b>מקומי</b><small>נותני שירות ועסקים</small></span></span>
+      <a class="navlink" href="https://metula.info"><span class="ms">schedule</span><span class="t">מה פתוח במטולה</span></a>
+    </div>
+    <div class="hero">
+      <div>
+        <h1>כל נותני השירות במטולה<span>במקום אחד</span></h1>
+        <p class="lead">ניקיון, תפירה, בייביסיטר, שיעורים, סדנאות, טיפולים, אירוח ועוד. מוצאים מישהו מהיישוב ופונים אליו ישר בוואטסאפ או בטלפון.</p>
+        <div class="ctas">
+          <a class="join" href="https://docs.google.com/forms/d/e/1FAIpQLSexxOFWZELO8zhQec6YDyGROBZ3onBby6y3GmV80d_89omdGw/viewform"><span class="ms">add_business</span><span>נותנים שירות? הצטרפו למאגר</span><small>בחינם, בדקה</small></a>
+        </div>
+        <div class="stats"><div><b id="sN">–</b><span>נותני שירות</span></div><div><b id="sC">–</b><span>תחומים</span></div><div><b id="sI">–</b><span>עם תמונות</span></div></div>
+      </div>
+      <section class="now" aria-labelledby="nowT">
+        <div class="now-h"><h2 id="nowT"><span class="dot"></span>מה פתוח עכשיו במטולה</h2><span class="clock" id="clock"></span></div>
+        <div id="nowList"><p class="none">טוען שעות פתיחה…</p></div>
+        <div class="src"><span id="nowSrc"></span><a href="https://metula.info">לכל השעות ←</a></div>
+      </section>
+    </div>
+  </div>
+  <svg class="hills" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V70l160-30 140 22 210-52 170 40 150-28 180 36 190-44 240 46v60z" fill="var(--hill)"/><path d="M0 120V92l220-18 200 16 260-30 240 26 220-14 300 22v26z" fill="var(--bg)"/></svg>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <label class="search"><span class="ms">search</span><input id="q" type="search" placeholder="מה מחפשים? למשל בייביסיטר, קרמיקה, תיקונים" aria-label="חיפוש במאגר"></label>
+    <div class="chips" id="chips" role="toolbar" aria-label="סינון לפי תחום"></div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <p class="count" id="count">טוען את המאגר…</p>
+    <p class="note" id="webNote" hidden><span class="ms">info</span><span>כרטיסים עם התג "מידע מהרשת" הם עסקים שלא נרשמו בעצמם. הפרטים שלהם נלקחו מהרישום הציבורי שלהם בגוגל מפות. בעלי עסק שרוצים לעדכן את הפרטים, להוסיף תמונות או להסיר את הכרטיס, מוזמנים <a href="https://docs.google.com/forms/d/e/1FAIpQLSexxOFWZELO8zhQec6YDyGROBZ3onBby6y3GmV80d_89omdGw/viewform">למלא את טופס ההצטרפות</a> ולכתוב שם מה לשנות.</span></p>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+
+<section class="band">
+  <div class="wrap">
+    <div><h2>גם אתם נותנים שירות במטולה?</h2><p>ממלאים טופס קצר, ומופיעים כאן עם הפרטים והתמונות שלכם.</p></div>
+    <a class="join" href="https://docs.google.com/forms/d/e/1FAIpQLSexxOFWZELO8zhQec6YDyGROBZ3onBby6y3GmV80d_89omdGw/viewform"><span class="ms">add_business</span>להצטרפות למאגר</a>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <span id="upd"></span>
+    <a href="https://metula.info">מה פתוח במטולה</a>
+    <a href="https://docs.google.com/spreadsheets/d/1NJCn9m5GXL-rUySyAAPKxutc5j-J-RwJ0st_wdGVDfw/edit?usp=sharing">המאגר כגיליון</a>
+    <span>הפרטים נמסרו על ידי נותני השירות עצמם.</span>
+  </div>
+</footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="shT">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+{
+const CATS={"ניקיון":["cleaning_services","#7c9a9b"],"תפירה ותיקוני בגדים":["content_cut","#b58a8f"],"בייביסיטר":["child_care","#c9a072"],"דוגיסיטר וטיפול בחיות":["pets","#a08566"],"שיעורים פרטיים":["school","#7f92a8"],"סדנאות":["palette","#9a8aa6"],"סיורים והדרכה":["hiking","#7d9670"],"הרצאות":["co_present","#8790a6"],"תיקונים ואחזקה":["handyman","#c09a72"],"גינון":["yard","#8aa07a"],"אוכל, בישול וקייטרינג":["restaurant","#bf8a74"],"יופי וטיפוח":["spa","#b98d9c"],"בריאות וטיפולים":["self_improvement","#7fa094"],"צילום ועיצוב":["photo_camera","#868b84"],"מחשבים וטכנולוגיה":["computer","#7d97a8"],"הסעות ושליחויות":["local_shipping","#a98a68"],"אירוח וצימרים":["hotel","#6f8a6a"],"מסעדות ובתי קפה":["local_cafe","#9a8068"],"אטרקציות ופעילויות":["attractions","#b9868f"],"אחר":["storefront","#7d8f74"]};
+const LABEL=c=>c==="אחר"?"שונות":c;
+const catOf=c=>CATS[c]||["storefront","#7d8f74"];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const digits=s=>String(s||"").replace(/\D/g,"");
+const $=id=>document.getElementById(id);
+let ITEMS=[],cat="",q="";
+
+function waLink(p){const d=digits(p);return /^05\d{8}$/.test(d)?"https://wa.me/972"+d.slice(1):""}
+function urlOf(s){
+  s=String(s||"").trim();
+  const m=s.match(/https?:\/\/[^\s]+/i);if(m)return m[0];
+  const w=s.match(/^(www\.)?[a-z0-9-]+(\.[a-z0-9-]+)+(\/[^\s]*)?$/i);
+  if(w&&!/@/.test(s))return "https://"+s;
+  return "";
+}
+function linkLabel(u){
+  if(/instagram\./i.test(u))return ["photo_camera","אינסטגרם"];
+  if(/facebook\.|fb\./i.test(u))return ["thumb_up","פייסבוק"];
+  try{return ["language",new URL(u).hostname.replace(/^www\./,"")]}catch(e){return ["language","אתר"]}
+}
+// The free "WhatsApp / website" answer: a link, or text worth showing (not just the phone or the word WhatsApp)
+function linkInfo(it){
+  const s=(it.link||"").trim();if(!s)return null;
+  const u=urlOf(s);if(u){const [ic,lb]=linkLabel(u);return {url:u,icon:ic,text:lb}}
+  if(s.replace(/[\s'"׳]/g,"")===(it.name||"").replace(/[\s'"׳]/g,""))return null;
+  const pd=digits(it.phone);
+  if(pd&&digits(s).includes(pd))return null;
+  if(/^[\s()]*(ו?ו?ואט?ס?צ?אפ|ווטסאפ|ווטצאפ|וואטסאפ|whatsapp)[\s()]*$/i.test(s))return null;
+  const ic=/@/.test(s)?"mail":/פי?יסבוק|facebook/i.test(s)?"thumb_up":/insta|אינסטגרם/i.test(s)?"photo_camera":"info";
+  return {url:"",icon:ic,text:s};
+}
+function linkify(s){
+  return esc(s).replace(/https?:\/\/[^\s<]+/g,m=>'<a href="'+m+'">'+m+'</a>');
+}
+
+function media(it,i,big){
+  const [ic,col]=catOf(it.cat);
+  const pill='<span class="pill">'+esc(LABEL(it.cat))+'</span>';
+  if(it.imgs.length){
+    const src="img/"+encodeURIComponent(it.imgs[0])+".jpg";
+    return '<button class="media" data-i="'+i+'" aria-label="תמונות ופרטים של '+esc(it.name)+'">'+pill+'<img class="bgi" src="'+src+'" alt="" loading="lazy"><img class="fg" src="'+src+'" alt="'+esc(it.name)+'" loading="lazy">'+(it.imgs.length>1?'<span class="more-imgs">+'+(it.imgs.length-1)+'</span>':'')+'</button>';
+  }
+  return '<button class="media ph" data-i="'+i+'" style="background:linear-gradient(140deg,'+col+','+col+'d9 60%,#5a6450)" aria-label="פרטים של '+esc(it.name)+'">'+pill+'<span class="ms">'+ic+'</span></button>';
+}
+function contacts(it){
+  const wa=it.listed?"":waLink(it.phone),tel=digits(it.phone);
+  let h="";
+  if(wa)h+='<a class="btn wa" href="'+wa+'"><span class="ms">chat</span>וואטסאפ</a>';
+  if(tel)h+='<a class="btn call" href="tel:'+tel+'"><span class="ms">call</span><bdi dir="ltr">'+esc(it.phone)+'</bdi></a>';
+  return h;
+}
+function card(it,i){
+  const li=linkInfo(it);
+  let meta="";
+  if(it.hours)meta+='<span><span class="ms">schedule</span><span class="t">'+esc(it.hours)+'</span></span>';
+  if(li)meta+=li.url?'<a href="'+esc(li.url)+'"><span class="ms">'+li.icon+'</span><span class="t">'+esc(li.text)+'</span></a>':'<span><span class="ms">'+li.icon+'</span><span class="t">'+esc(li.text)+'</span></span>';
+  return '<article class="card">'+media(it,i)+'<div class="body">'+(it.listed?'<span class="web"><span class="ms">public</span>מידע מהרשת</span>':'')+'<h3>'+esc(it.name)+'</h3>'+(it.desc?'<p class="desc">'+esc(it.desc)+'</p>':'')+(meta?'<div class="meta">'+meta+'</div>':'')+'<div class="acts">'+contacts(it)+'<button class="btn det" data-i="'+i+'" aria-label="כל הפרטים של '+esc(it.name)+'"><span class="ms">expand_content</span></button></div></div></article>';
+}
+
+function norm(s){return String(s||"").toLowerCase().replace(/[\u0591-\u05C7"'׳״\-]/g,"")}
+function visible(){
+  const nq=norm(q).trim();
+  return ITEMS.map((it,i)=>[it,i]).filter(([it])=>(!cat||it.cat===cat)&&(!nq||norm([it.name,it.desc,it.cat,LABEL(it.cat),it.extra,it.hours].join(" ")).includes(nq)));
+}
+function render(){
+  const v=visible();
+  $("grid").innerHTML=v.length?v.map(([it,i])=>card(it,i)).join(""):'<div class="empty">לא מצאנו נותן שירות שמתאים לחיפוש. אולי אתם מכירים מישהו? שלחו לו את טופס ההצטרפות.</div>';
+  $("count").textContent=v.length===ITEMS.length?ITEMS.length+" נותני שירות במאגר":v.length+" מתוך "+ITEMS.length+" נותני שירות";
+}
+function chips(){
+  const counts={};ITEMS.forEach(it=>counts[it.cat]=(counts[it.cat]||0)+1);
+  const order=Object.keys(counts).sort((a,b)=>(a==="אחר")-(b==="אחר")||counts[b]-counts[a]);
+  $("chips").innerHTML='<button class="chip" data-c="" aria-pressed="'+(!cat)+'"><span class="ms">apps</span>הכל</button>'+order.map(c=>'<button class="chip" data-c="'+esc(c)+'" aria-pressed="'+(cat===c)+'"><span class="ms">'+catOf(c)[0]+'</span>'+esc(LABEL(c))+' <span class="n">'+counts[c]+'</span></button>').join("");
+}
+function openSheet(i){
+  const it=ITEMS[i];if(!it)return;
+  const li=linkInfo(it);
+  let h='<div class="sh-top"><h2 id="shT">'+esc(it.name)+'</h2><button class="x" id="close" aria-label="סגירה"><span class="ms">close</span></button></div>';
+  if(it.imgs.length)h+='<div class="gal">'+it.imgs.map(id=>'<img src="img/'+encodeURIComponent(id)+'.jpg" alt="'+esc(it.name)+'">').join("")+'</div>';
+  h+='<div class="sh-body"><div><span class="pill" style="position:static">'+esc(LABEL(it.cat))+'</span></div>';
+  if(it.desc)h+='<div><div class="lbl">מה מציעים</div><p>'+esc(it.desc)+'</p></div>';
+  if(it.extra)h+='<div><div class="lbl">עוד פרטים</div><p>'+linkify(it.extra)+'</p></div>';
+  if(it.hours)h+='<div><div class="lbl">זמינות</div><p>'+esc(it.hours)+'</p></div>';
+  if(li)h+='<div><div class="lbl">'+(li.url?"קישור":"איך עוד אפשר למצוא")+'</div><p>'+(li.url?'<a href="'+esc(li.url)+'">'+esc(li.url)+'</a>':esc(li.text))+'</p></div>';
+  if(it.phone)h+='<div><div class="lbl">טלפון</div><p><bdi dir="ltr">'+esc(it.phone)+'</bdi></p></div>';
+  if(it.listed)h+='<p class="note"><span class="ms">info</span><span>העסק לא נרשם למאגר בעצמו. הפרטים נלקחו מהרישום הציבורי שלו בגוגל מפות.</span></p>';
+  h+='<div class="acts">'+contacts(it)+'</div></div>';
+  $("sheet").innerHTML=h;$("ov").classList.add("on");document.body.style.overflow="hidden";$("close").focus();
+}
+function closeSheet(){$("ov").classList.remove("on");document.body.style.overflow=""}
+
+document.addEventListener("click",e=>{
+  const c=e.target.closest(".chip");if(c){cat=c.dataset.c;chips();render();return}
+  const d=e.target.closest("[data-i]");if(d&&!e.target.closest("a")){openSheet(+d.dataset.i);return}
+  if(e.target.id==="ov"||e.target.closest("#close"))closeSheet();
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+$("q").addEventListener("input",e=>{q=e.target.value;render()});
+addEventListener("claude:export",e=>e.detail.setRows("#grid",ITEMS.map(it=>({"תחום":LABEL(it.cat),"שם":it.name,"מה מציעים":it.desc,"טלפון":it.phone,"וואטסאפ / אתר":it.link,"זמינות":it.hours,"מידע נוסף":it.extra,"מקור":it.listed?"מידע מהרשת":"נרשם בעצמו"}))));
+
+// ---- what's open now (hours copied from metula.info; computed on the viewer's clock, Israel time)
+const PIC={"סופר":"shopping_cart","מסעדה":"restaurant","בר":"local_bar","בית קפה":"local_cafe","ספריה":"local_library","יד שנייה":"sell","מרפאה":"local_hospital","פאב קהילתי":"sports_bar"};
+const DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const mins=t=>{const [h,m]=t.split(":").map(Number);return h*60+m};
+let PL=null;
+function ilNow(){
+  const p={};new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Jerusalem",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
+  return {d:DAYS.indexOf(p.weekday),m:(+p.hour)*60+(+p.minute),txt:p.hour+":"+p.minute};
+}
+function status(pl,n){
+  const t=pl.h[n.d],y=pl.h[(n.d+6)%7];
+  if(y){const o=mins(y[0]),c=mins(y[1]);if(c<=o&&n.m<c)return {open:true,until:y[1]}}
+  if(t){const o=mins(t[0]);let c=mins(t[1]);if(c<=o)c+=1440;
+    if(n.m>=o&&n.m<c)return {open:true,until:t[1]};
+    if(n.m<o)return {open:false,at:t[0],o}}
+  return null;
+}
+function renderNow(){
+  if(!PL)return;
+  const n=ilNow();$("clock").textContent="השעה "+n.txt;
+  const open=[],soon=[];
+  PL.places.concat(PL.extra||[]).forEach(pl=>{const st=status(pl,n);if(!st)return;(st.open?open:soon).push([pl,st])});
+  soon.sort((a,b)=>a[1].o-b[1].o);
+  const row=(pl,st)=>'<li><span class="ic"><span class="ms">'+(PIC[pl.type]||"storefront")+'</span></span><span class="nm"><b>'+esc(pl.name)+'</b><span>'+esc(pl.type)+(pl.where?' · '+esc(pl.where):'')+'</span></span><span class="st'+(st.open?'':' soon')+'">'+(st.open?(st.until==="00:00"?"פתוח עד חצות":"פתוח עד "+esc(st.until)):"ייפתח ב־"+esc(st.at))+'</span></li>';
+  let h=open.length?'<ul>'+open.map(([p,s])=>row(p,s)).join("")+'</ul>':'<p class="none">כרגע הכל סגור במטולה.</p>';
+  const syn=PL.synagogue,tt=(syn&&syn.t[n.d]||[]).filter(x=>{const m=x.match(/(\d\d):(\d\d)/);return m&&mins(m[1]+":"+m[2])>n.m});
+  if(soon.length||tt.length){h+='<p class="sub">בהמשך היום</p><ul>'+soon.slice(0,4).map(([p,s])=>row(p,s)).join("")+(tt.length?'<li><span class="ic"><span class="ms">synagogue</span></span><span class="nm"><b>'+esc(syn.name)+'</b><span>בית כנסת</span></span><span class="st soon">'+esc(tt[0])+'</span></li>':'')+'</ul>'}
+  $("nowList").innerHTML=h;
+}
+fetch("places.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{PL=d;$("nowSrc").textContent="לפי metula.info, שעות מעודכנות ל־"+d.read;renderNow();setInterval(renderNow,60000)}).catch(()=>{$("nowList").innerHTML='<p class="none">לא הצלחנו לטעון את שעות הפתיחה.</p>'});
+
+Promise.all([fetch("data.json",{cache:"no-store"}).then(r=>r.json()),fetch("listed.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>({items:[]}))]).then(([d,l])=>{
+  const seen=new Set((d.items||[]).map(i=>i.cat+"|"+digits(i.phone)));
+  const web=(l.items||[]).filter(i=>!seen.has(i.cat+"|"+digits(i.phone))).map(i=>({...i,imgs:[],hours:"",extra:"",listed:true}));
+  ITEMS=(d.items||[]).concat(web);
+  if(web.length)$("webNote").hidden=false;
+  $("sN").textContent=ITEMS.length;
+  $("sC").textContent=new Set(ITEMS.map(i=>i.cat)).size;
+  $("sI").textContent=ITEMS.filter(i=>i.imgs.length).length;
+  $("upd").textContent="המאגר עודכן לאחרונה: "+(d.updated||"");
+  chips();render();
+}).catch(()=>{$("count").textContent="לא הצלחנו לטעון את המאגר. נסו לרענן את הדף."});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
