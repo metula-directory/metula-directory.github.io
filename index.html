@@ -143,11 +143,9 @@ footer a{color:var(--green)}
     <div class="hero">
       <div>
         <h1>כל נותני השירות במטולה<span>במקום אחד</span></h1>
-        <p class="lead">ניקיון, תפירה, בייביסיטר, שיעורים, סדנאות, טיפולים, אירוח ועוד. מוצאים מישהו מהיישוב ופונים אליו ישר בוואטסאפ או בטלפון.</p>
         <div class="ctas">
           <a class="join" href="https://docs.google.com/forms/d/e/1FAIpQLSexxOFWZELO8zhQec6YDyGROBZ3onBby6y3GmV80d_89omdGw/viewform"><span class="ms">add_business</span><span>נותנים שירות? הצטרפו למאגר</span><small>בחינם, בדקה</small></a>
         </div>
-        <div class="stats"><div><b id="sN">–</b><span>נותני שירות</span></div><div><b id="sC">–</b><span>תחומים</span></div><div><b id="sI">–</b><span>עם תמונות</span></div></div>
       </div>
       <section class="now" aria-labelledby="nowT">
         <div class="now-h"><h2 id="nowT"><span class="dot"></span>מה פתוח עכשיו במטולה</h2><span class="clock" id="clock"></span></div>
@@ -169,7 +167,6 @@ footer a{color:var(--green)}
 <main>
   <div class="wrap">
     <p class="count" id="count">טוען את המאגר…</p>
-    <p class="note" id="webNote" hidden><span class="ms">info</span><span>כרטיסים עם התג "מידע מהרשת" הם עסקים שלא נרשמו בעצמם. הפרטים שלהם נלקחו מהרישום הציבורי שלהם בגוגל מפות. בעלי עסק שרוצים לעדכן את הפרטים, להוסיף תמונות או להסיר את הכרטיס, מוזמנים <a href="https://docs.google.com/forms/d/e/1FAIpQLSexxOFWZELO8zhQec6YDyGROBZ3onBby6y3GmV80d_89omdGw/viewform">למלא את טופס ההצטרפות</a> ולכתוב שם מה לשנות.</span></p>
     <div class="grid" id="grid"></div>
   </div>
 </main>
@@ -331,10 +328,6 @@ Promise.all([fetch("data.json",{cache:"no-store"}).then(r=>r.json()),fetch("list
   const seen=new Set((d.items||[]).map(i=>i.cat+"|"+digits(i.phone)));
   const web=(l.items||[]).filter(i=>!seen.has(i.cat+"|"+digits(i.phone))).map(i=>({...i,imgs:[],hours:"",extra:"",listed:true}));
   ITEMS=(d.items||[]).concat(web);
-  if(web.length)$("webNote").hidden=false;
-  $("sN").textContent=ITEMS.length;
-  $("sC").textContent=new Set(ITEMS.map(i=>i.cat)).size;
-  $("sI").textContent=ITEMS.filter(i=>i.imgs.length).length;
   $("upd").textContent="המאגר עודכן לאחרונה: "+(d.updated||"");
   chips();render();
 }).catch(()=>{$("count").textContent="לא הצלחנו לטעון את המאגר. נסו לרענן את הדף."});
