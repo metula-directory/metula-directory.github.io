@@ -7,6 +7,7 @@
 <meta name="claude:search" content="מדריך קהילתי של נותני שירות ועסקים במטולה, בעברית ומימין לשמאל. כרטיס עם תמונה לכל נותן שירות, חיפוש וסינון לפי תחום, וכפתורי וואטסאפ וטלפון. בגוונים טבעיים רכים של מרווה, אבן ושמנת, עם רשימה של המקומות שפתוחים עכשיו במטולה לפי שעות הפתיחה, וכפתור הצטרפות לנותני שירות. לצד מי שנרשם מופיעים גם מקומות אירוח מהרשת, מסומנים בנפרד.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@700;900&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,500,1,0&display=block">
 <style>
@@ -141,20 +142,41 @@ footer a{color:var(--green)}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding-bottom:70px}.band .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.navlink .t{display:none}.navlink{padding:9px 12px}.stats{gap:20px}}
 @media(prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}}
+
+.join{white-space:nowrap;position:relative;overflow:hidden;isolation:isolate}
+.join .tx{overflow:hidden;text-overflow:ellipsis}
+@media(max-width:420px){.join{font-size:16px;padding:14px 16px}}
+@media(prefers-reduced-motion:reduce){.join .ic,.join::before,.join::after{animation:none!important}}
+
+/* option 2: basalt hero, stone page, olive accent; light sweeps across the button */
+:root{--bg:light-dark(#f1efea,#18191a);--card:light-dark(#fbfaf7,#222426);--ink:light-dark(#2b2d2c,#ebe9e3);--mute:light-dark(#6c6e6a,#a9a9a3);
+--line:light-dark(#e1ddd4,#33363a);--green:light-dark(#5e6f45,#a9ba7f);--soft:light-dark(#e8e9df,#2a2d2a);
+--hero1:#2c3133;--hero2:#3b4240;--hink:#f1eee6;--hmute:#c9c7bd;--hill:light-dark(#d9d5ca,#26292b)}
+h1{font-family:"Frank Ruhl Libre",Rubik,serif;font-weight:900;letter-spacing:-.5px}
+h1 span{color:#b7c78f}
+.brand b{color:#b7c78f}
+.navlink{border-color:#ffffff40;background:#ffffff14;color:#f1eee6}
+.join{background:#b7c78f;color:#232826;border-radius:14px;box-shadow:0 8px 24px #0000004d}
+.join:hover{background:#c5d49e}
+.join .ic{font-size:24px}
+.join::before{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff8c,transparent);animation:sweep 3.6s ease-in-out infinite;z-index:-1}
+@keyframes sweep{0%{left:-60%}55%,100%{left:120%}}
+.now{border-radius:18px}
+.card,.now li .ic{border-radius:10px}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap">
     <div class="top">
-      <span class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#7d9670"/><path d="M5 36 17 17l6 8 6-12 14 23z" fill="#f6f3ec"/><path d="M26 18.5 29 13l3.6 6.4-2.2-.9-1.5 1.6-1.4-1.8z" fill="#7d9670" opacity=".5"/><path d="M5 36c8-4 14-4 20-1s12 3 18-1v10H5z" fill="#c9d3b2"/><circle cx="37" cy="12" r="4" fill="#e8c98e"/></svg><span>מטולה <b>מקומי</b><small>נותני שירות ועסקים</small></span></span>
+      <span class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#7d9670"/><path d="M5 36 17 17l6 8 6-12 14 23z" fill="#f6f3ec"/><path d="M26 18.5 29 13l3.6 6.4-2.2-.9-1.5 1.6-1.4-1.8z" fill="#7d9670" opacity=".5"/><path d="M5 36c8-4 14-4 20-1s12 3 18-1v10H5z" fill="#c9d3b2"/><circle cx="37" cy="12" r="4" fill="#e8c98e"/></svg><span>מטולה<small>נותני שירות ועסקים</small></span></span>
       <a class="navlink" href="#now"><span class="ms">schedule</span><span class="t">מה פתוח במטולה</span></a>
     </div>
     <div class="hero">
       <div>
         <h1>כל נותני השירות במטולה<span>במקום אחד</span></h1>
         <div class="ctas">
-          <a class="join" href="https://docs.google.com/forms/d/e/1FAIpQLSexxOFWZELO8zhQec6YDyGROBZ3onBby6y3GmV80d_89omdGw/viewform"><span class="ms">add_business</span><span>נותנים שירות? הצטרפו למאגר</span><small>בחינם, בדקה</small></a>
+          <a class="join" href="https://docs.google.com/forms/d/e/1FAIpQLSexxOFWZELO8zhQec6YDyGROBZ3onBby6y3GmV80d_89omdGw/viewform"><span class="ms ic">add_business</span><span class="tx">נותנים שירות? הצטרפו למאגר</span></a>
         </div>
       </div>
       <section class="now" id="now" aria-labelledby="nowT">
