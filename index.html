@@ -51,6 +51,15 @@ h1 span{color:var(--green);display:block}
 .now ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:2px}
 .now li{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--line)}
 .now li:last-child{border-bottom:0}
+.now li.pl{flex-wrap:wrap;cursor:pointer;border-radius:12px;-webkit-tap-highlight-color:transparent}
+.now li.pl:hover,.now li.pl:focus-visible{background:color-mix(in srgb,var(--soft) 55%,transparent);outline:none}
+.now li.pl .chev{font-size:20px;color:var(--mute);transition:transform .2s}
+.now li.pl[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.now .wk{flex-basis:100%;display:grid;gap:2px;margin:8px 0 2px;padding:8px 10px;border-radius:12px;background:var(--soft);font-size:14px}
+.now .wk div{display:flex;justify-content:space-between;gap:12px;padding:3px 6px;border-radius:8px}
+.now .wk div span:last-child{text-align:left;direction:ltr;unicode-bidi:plaintext}
+.now .wk .td{background:var(--card);font-weight:700}
+.now .wk .cl{color:var(--mute)}
 .now li .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--soft);color:var(--green)}
 .now li .ic .ms{font-size:20px}
 .now li .nm{flex:1;display:grid;line-height:1.25}
@@ -138,7 +147,7 @@ footer a{color:var(--green)}
   <div class="wrap">
     <div class="top">
       <span class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#7d9670"/><path d="M5 36 17 17l6 8 6-12 14 23z" fill="#f6f3ec"/><path d="M26 18.5 29 13l3.6 6.4-2.2-.9-1.5 1.6-1.4-1.8z" fill="#7d9670" opacity=".5"/><path d="M5 36c8-4 14-4 20-1s12 3 18-1v10H5z" fill="#c9d3b2"/><circle cx="37" cy="12" r="4" fill="#e8c98e"/></svg><span>מטולה <b>מקומי</b><small>נותני שירות ועסקים</small></span></span>
-      <a class="navlink" href="https://metula.info"><span class="ms">schedule</span><span class="t">מה פתוח במטולה</span></a>
+      <a class="navlink" href="#now"><span class="ms">schedule</span><span class="t">מה פתוח במטולה</span></a>
     </div>
     <div class="hero">
       <div>
@@ -147,10 +156,10 @@ footer a{color:var(--green)}
           <a class="join" href="https://docs.google.com/forms/d/e/1FAIpQLSexxOFWZELO8zhQec6YDyGROBZ3onBby6y3GmV80d_89omdGw/viewform"><span class="ms">add_business</span><span>נותנים שירות? הצטרפו למאגר</span><small>בחינם, בדקה</small></a>
         </div>
       </div>
-      <section class="now" aria-labelledby="nowT">
+      <section class="now" id="now" aria-labelledby="nowT">
         <div class="now-h"><h2 id="nowT"><span class="dot"></span>מה פתוח עכשיו במטולה</h2><span class="clock" id="clock"></span></div>
         <div id="nowList"><p class="none">טוען שעות פתיחה…</p></div>
-        <div class="src"><span id="nowSrc"></span><a href="https://metula.info">לכל השעות ←</a></div>
+        <div class="src"><span>לחצו על מקום לשעות כל השבוע</span></div>
       </section>
     </div>
   </div>
@@ -180,7 +189,7 @@ footer a{color:var(--green)}
 <footer>
   <div class="wrap">
     <span id="upd"></span>
-    <a href="https://metula.info">מה פתוח במטולה</a>
+    <a href="#now">מה פתוח במטולה</a>
     <a href="https://docs.google.com/spreadsheets/d/1NJCn9m5GXL-rUySyAAPKxutc5j-J-RwJ0st_wdGVDfw/edit?usp=sharing">המאגר כגיליון</a>
     <span>הפרטים נמסרו על ידי נותני השירות עצמם.</span>
   </div>
@@ -293,11 +302,13 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
 $("q").addEventListener("input",e=>{q=e.target.value;render()});
 addEventListener("claude:export",e=>e.detail.setRows("#grid",ITEMS.map(it=>({"תחום":LABEL(it.cat),"שם":it.name,"מה מציעים":it.desc,"טלפון":it.phone,"וואטסאפ / אתר":it.link,"זמינות":it.hours,"מידע נוסף":it.extra,"מקור":it.listed?"מידע מהרשת":"נרשם בעצמו"}))));
 
-// ---- what's open now (hours copied from metula.info; computed on the viewer's clock, Israel time)
+// ---- what's open now (hours from places.json; computed on the viewer's clock, Israel time). Tap a row for its week.
 const PIC={"סופר":"shopping_cart","מסעדה":"restaurant","בר":"local_bar","בית קפה":"local_cafe","ספריה":"local_library","יד שנייה":"sell","מרפאה":"local_hospital","פאב קהילתי":"sports_bar"};
 const DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const mins=t=>{const [h,m]=t.split(":").map(Number);return h*60+m};
-let PL=null;
+let PL=null;const OPENK=new Set();
+const HEB=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
+function togglePl(el){const k=el.dataset.k,w=document.getElementById("wk"+k);if(!w)return;const o=w.hidden;w.hidden=!o;el.setAttribute("aria-expanded",o);o?OPENK.add(k):OPENK.delete(k)}
 function ilNow(){
   const p={};new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Jerusalem",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).forEach(x=>p[x.type]=x.value);
   return {d:DAYS.indexOf(p.weekday),m:(+p.hour)*60+(+p.minute),txt:p.hour+":"+p.minute};
@@ -316,13 +327,18 @@ function renderNow(){
   const open=[],soon=[];
   PL.places.concat(PL.extra||[]).forEach(pl=>{const st=status(pl,n);if(!st)return;(st.open?open:soon).push([pl,st])});
   soon.sort((a,b)=>a[1].o-b[1].o);
-  const row=(pl,st)=>'<li><span class="ic"><span class="ms">'+(PIC[pl.type]||"storefront")+'</span></span><span class="nm"><b>'+esc(pl.name)+'</b><span>'+esc(pl.type)+(pl.where?' · '+esc(pl.where):'')+'</span></span><span class="st'+(st.open?'':' soon')+'">'+(st.open?(st.until==="00:00"?"פתוח עד חצות":"פתוח עד "+esc(st.until)):"ייפתח ב־"+esc(st.at))+'</span></li>';
+  const wk=(k,lines)=>'<div class="wk" id="wk'+k+'"'+(OPENK.has(k)?'':' hidden')+'>'+lines.map((v,i)=>'<div class="'+(i===n.d?'td':'')+(v?'':' cl')+'"><span>'+HEB[i]+(i===n.d?' (היום)':'')+'</span><span>'+(v?esc(v):'סגור')+'</span></div>').join("")+'</div>';
+  const hrs=pl=>pl.h.map(x=>x?x[0]+"–"+(x[1]==="00:00"?"24:00":x[1]):"");
+  const li=(k,ic,name,sub,badge,lines)=>'<li class="pl" data-k="'+esc(k)+'" role="button" tabindex="0" aria-expanded="'+OPENK.has(k)+'" aria-controls="wk'+esc(k)+'"><span class="ic"><span class="ms">'+ic+'</span></span><span class="nm"><b>'+esc(name)+'</b><span>'+sub+'</span></span>'+badge+'<span class="ms chev" aria-hidden="true">expand_more</span>'+wk(k,lines)+'</li>';
+  const row=(pl,st)=>li(PL.places.concat(PL.extra||[]).indexOf(pl),PIC[pl.type]||"storefront",pl.name,esc(pl.type)+(pl.where?' · '+esc(pl.where):''),'<span class="st'+(st.open?'':' soon')+'">'+(st.open?(st.until==="00:00"?"פתוח עד חצות":"פתוח עד "+esc(st.until)):"ייפתח ב־"+esc(st.at))+'</span>',hrs(pl));
   let h=open.length?'<ul>'+open.map(([p,s])=>row(p,s)).join("")+'</ul>':'<p class="none">כרגע הכל סגור במטולה.</p>';
   const syn=PL.synagogue,tt=(syn&&syn.t[n.d]||[]).filter(x=>{const m=x.match(/(\d\d):(\d\d)/);return m&&mins(m[1]+":"+m[2])>n.m});
-  if(soon.length||tt.length){h+='<p class="sub">בהמשך היום</p><ul>'+soon.slice(0,4).map(([p,s])=>row(p,s)).join("")+(tt.length?'<li><span class="ic"><span class="ms">synagogue</span></span><span class="nm"><b>'+esc(syn.name)+'</b><span>בית כנסת</span></span><span class="st soon">'+esc(tt[0])+'</span></li>':'')+'</ul>'}
+  if(soon.length||tt.length){h+='<p class="sub">בהמשך היום</p><ul>'+soon.slice(0,4).map(([p,s])=>row(p,s)).join("")+(tt.length?li("syn","synagogue",syn.name,"בית כנסת",'<span class="st soon">'+esc(tt[0])+'</span>',syn.t.map(x=>(x||[]).join(" · "))):'')+'</ul>'}
   $("nowList").innerHTML=h;
 }
-fetch("places.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{PL=d;$("nowSrc").textContent="לפי metula.info, שעות מעודכנות ל־"+d.read;renderNow();setInterval(renderNow,60000)}).catch(()=>{$("nowList").innerHTML='<p class="none">לא הצלחנו לטעון את שעות הפתיחה.</p>'});
+$("nowList").addEventListener("click",e=>{const el=e.target.closest("li.pl");if(el&&!e.target.closest("a"))togglePl(el)});
+$("nowList").addEventListener("keydown",e=>{const el=e.target.closest("li.pl");if(el&&(e.key==="Enter"||e.key===" ")){e.preventDefault();togglePl(el)}});
+fetch("places.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{PL=d;renderNow();setInterval(renderNow,60000)}).catch(()=>{$("nowList").innerHTML='<p class="none">לא הצלחנו לטעון את שעות הפתיחה.</p>'});
 
 Promise.all([fetch("data.json",{cache:"no-store"}).then(r=>r.json()),fetch("listed.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>({items:[]}))]).then(([d,l])=>{
   const seen=new Set((d.items||[]).map(i=>i.cat+"|"+digits(i.phone)));
