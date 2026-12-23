@@ -1,20 +1,231 @@
-{"source":"Google Maps business listings","read":"21.12.2026",
-"note":"Businesses that did not register themselves. Only public business details: name, kind, street, public phone, own site.",
-"items":[
-{"cat":"אירוח וצימרים","name":"בית שלום","desc":"מלון בוטיק למבוגרים בלבד, ברחוב הראשונים 28.","phone":"04-694-0767","link":"http://www.beitshalom.co.il/"},
-{"cat":"אירוח וצימרים","name":"לישנסקי מאז 1936","desc":"מלון בוטיק היסטורי, ברחוב הראשונים 42.","phone":"050-833-4550","link":"https://he-il.facebook.com/LishanskyHotel/"},
-{"cat":"אירוח וצימרים","name":"הוד ראשונים","desc":"אירוח ברחוב הראשונים 26.","phone":"052-346-7660","link":"http://www.hod-rishonim.co.il/"},
-{"cat":"אירוח וצימרים","name":"נחלת איכרים","desc":"אירוח במושבה, ברחוב הנדיב 5.","phone":"052-246-5410","link":"https://nahalt-ikarim.co.il/"},
-{"cat":"אירוח וצימרים","name":"הברונית","desc":"אירוח ברחוב הרקפת 21.","phone":"050-226-9555","link":"http://habaronit.co.il/"},
-{"cat":"אירוח וצימרים","name":"פנינת הברון במטולה","desc":"דירת נופש ברחוב הראשונים 2.","phone":"050-726-7527","link":"https://m.weekend.co.il/26363"},
-{"cat":"אירוח וצימרים","name":"וילה שקד באופק","desc":"וילת אירוח ברחוב מצפה נפתלי 19.","phone":"052-945-0662","link":"https://shakedbaofek.com/"},
-{"cat":"אירוח וצימרים","name":"וילה אל נוף פנורמה","desc":"וילת נופש ברחוב הזית 6.","phone":"050-535-0420","link":"https://villa-el-nof-panorama.co.il/"},
-{"cat":"אירוח וצימרים","name":"אחוזה במטולה","desc":"צימרים ברחוב הדובדבן 3.","phone":"052-877-5017","link":"http://zimerbmetula.co.il/"},
-{"cat":"אירוח וצימרים","name":"אווירה כפרית בגורן","desc":"סוויטות וחדרי אירוח ברחוב הגורן 14.","phone":"052-284-2596","link":"https://bagoren.co.il/"},
-{"cat":"אירוח וצימרים","name":"חלום בגורן","desc":"צימרים ברחוב הגורן 4.","phone":"052-665-7685","link":"http://my.weekend.co.il/%D7%97%D7%9C%D7%95%D7%9D_%D7%91%D7%92%D7%95%D7%A8%D7%9F/"},
-{"cat":"אירוח וצימרים","name":"פינה קסומה","desc":"צימר ברחוב הנרקיס 29.","phone":"054-333-7213","link":"https://my.weekend.co.il/%D7%A4%D7%99%D7%A0%D7%94_%D7%A7%D7%A1%D7%95%D7%9E%D7%94/"},
-{"cat":"אירוח וצימרים","name":"בקתת משי בלבן","desc":"בקתות אירוח ברחוב הלבנון 9.","phone":"04-694-9393","link":"http://www.levarimeshi.com/c_services"},
-{"cat":"אירוח וצימרים","name":"La Noach","desc":"אירוח ברחוב התאנה 2.","phone":"054-229-9287","link":""},
-{"cat":"אירוח וצימרים","name":"מול הכפר","desc":"דירת נופש ברחוב הסחלב 2.","phone":"053-720-4064","link":""},
-{"cat":"אירוח וצימרים","name":"אצל משפחת דרורי","desc":"אירוח במטולה.","phone":"054-598-5209","link":""}
-]}
+{
+ "source": "Google Maps business listings",
+ "read": "21.12.2026",
+ "note": "Businesses that did not register themselves. Only public business details: name, kind, short description, public phone, link. Items with src=tourism were copied from the Metula council tourism site tourism.metulla.muni.il (read 23.12.2026).",
+ "items": [
+  {
+   "cat": "אירוח וצימרים",
+   "name": "בית שלום",
+   "desc": "מלון בוטיק למבוגרים בלבד, ברחוב הראשונים 28.",
+   "phone": "04-694-0767",
+   "link": "http://www.beitshalom.co.il/"
+  },
+  {
+   "cat": "אירוח וצימרים",
+   "name": "לישנסקי מאז 1936",
+   "desc": "מלון בוטיק היסטורי, ברחוב הראשונים 42.",
+   "phone": "050-833-4550",
+   "link": "https://he-il.facebook.com/LishanskyHotel/"
+  },
+  {
+   "cat": "אירוח וצימרים",
+   "name": "הוד ראשונים",
+   "desc": "אירוח ברחוב הראשונים 26.",
+   "phone": "052-346-7660",
+   "link": "http://www.hod-rishonim.co.il/"
+  },
+  {
+   "cat": "אירוח וצימרים",
+   "name": "נחלת איכרים",
+   "desc": "אירוח במושבה, ברחוב הנדיב 5.",
+   "phone": "052-246-5410",
+   "link": "https://nahalt-ikarim.co.il/"
+  },
+  {
+   "cat": "אירוח וצימרים",
+   "name": "הברונית",
+   "desc": "אירוח ברחוב הרקפת 21.",
+   "phone": "050-226-9555",
+   "link": "http://habaronit.co.il/"
+  },
+  {
+   "cat": "אירוח וצימרים",
+   "name": "פנינת הברון במטולה",
+   "desc": "דירת נופש ברחוב הראשונים 2.",
+   "phone": "050-726-7527",
+   "link": "https://m.weekend.co.il/26363"
+  },
+  {
+   "cat": "אירוח וצימרים",
+   "name": "וילה שקד באופק",
+   "desc": "וילת אירוח ברחוב מצפה נפתלי 19.",
+   "phone": "052-945-0662",
+   "link": "https://shakedbaofek.com/"
+  },
+  {
+   "cat": "אירוח וצימרים",
+   "name": "וילה אל נוף פנורמה",
+   "desc": "וילת נופש ברחוב הזית 6.",
+   "phone": "050-535-0420",
+   "link": "https://villa-el-nof-panorama.co.il/"
+  },
+  {
+   "cat": "אירוח וצימרים",
+   "name": "אחוזה במטולה",
+   "desc": "צימרים ברחוב הדובדבן 3.",
+   "phone": "052-877-5017",
+   "link": "http://zimerbmetula.co.il/"
+  },
+  {
+   "cat": "אירוח וצימרים",
+   "name": "אווירה כפרית בגורן",
+   "desc": "סוויטות וחדרי אירוח ברחוב הגורן 14.",
+   "phone": "052-284-2596",
+   "link": "https://bagoren.co.il/"
+  },
+  {
+   "cat": "אירוח וצימרים",
+   "name": "חלום בגורן",
+   "desc": "צימרים ברחוב הגורן 4.",
+   "phone": "052-665-7685",
+   "link": "http://my.weekend.co.il/%D7%97%D7%9C%D7%95%D7%9D_%D7%91%D7%92%D7%95%D7%A8%D7%9F/"
+  },
+  {
+   "cat": "אירוח וצימרים",
+   "name": "פינה קסומה",
+   "desc": "צימר ברחוב הנרקיס 29.",
+   "phone": "054-333-7213",
+   "link": "https://my.weekend.co.il/%D7%A4%D7%99%D7%A0%D7%94_%D7%A7%D7%A1%D7%95%D7%9E%D7%94/"
+  },
+  {
+   "cat": "אירוח וצימרים",
+   "name": "בקתת משי בלבן",
+   "desc": "בקתות אירוח ברחוב הלבנון 9.",
+   "phone": "04-694-9393",
+   "link": "http://www.levarimeshi.com/c_services"
+  },
+  {
+   "cat": "אירוח וצימרים",
+   "name": "La Noach",
+   "desc": "אירוח ברחוב התאנה 2.",
+   "phone": "054-229-9287",
+   "link": ""
+  },
+  {
+   "cat": "אירוח וצימרים",
+   "name": "מול הכפר",
+   "desc": "דירת נופש ברחוב הסחלב 2.",
+   "phone": "053-720-4064",
+   "link": ""
+  },
+  {
+   "cat": "אירוח וצימרים",
+   "name": "אצל משפחת דרורי",
+   "desc": "אירוח במטולה.",
+   "phone": "054-598-5209",
+   "link": ""
+  },
+  {
+   "cat": "אירוח וצימרים",
+   "name": "אצלינו בחצר",
+   "desc": "בקתה גדולה בשתי קומות למשפחה עם עד 5 ילדים, עם מרפסת וג'קוזי וחצר.",
+   "phone": "054-4274604",
+   "link": "https://tourism.metulla.muni.il/%D7%90%D7%A6%D7%9C%D7%99%D7%A0%D7%95-%D7%91%D7%97%D7%A6%D7%A8-%D7%9E%D7%98%D7%95%D7%9C%D7%94/",
+   "src": "tourism"
+  },
+  {
+   "cat": "אירוח וצימרים",
+   "name": "בין עצי הדובדבן",
+   "desc": "4 יחידות אירוח לזוגות ומשפחות.",
+   "phone": "053-7458863",
+   "link": "https://tourism.metulla.muni.il/%D7%91%D7%9F-%D7%A2%D7%A6%D7%99-%D7%94%D7%93%D7%95%D7%91%D7%93%D7%91%D7%9F/",
+   "src": "tourism"
+  },
+  {
+   "cat": "אירוח וצימרים",
+   "name": "בקתות הדובדבן",
+   "desc": "בקתות זוגיות עם ג'קוזי מול נוף החרמון, בפרדס אורגני.",
+   "phone": "050-5701502",
+   "link": "https://tourism.metulla.muni.il/%D7%91%D7%A7%D7%AA%D7%95%D7%AA-%D7%94%D7%93%D7%95%D7%A9%D7%A7%D7%93-%D7%91%D7%90%D7%95%D7%A4%D7%A7-2/",
+   "src": "tourism"
+  },
+  {
+   "cat": "אירוח וצימרים",
+   "name": "בקתות עץ סקנדינביות בוטיק",
+   "desc": "שתי בקתות עץ ושתי יחידות סטודיו במתחם אירוח שקט.",
+   "phone": "050-5468749",
+   "link": "https://tourism.metulla.muni.il/%D7%91%D7%A7%D7%AA%D7%95%D7%AA-%D7%A2%D7%A5-%D7%A1%D7%A7%D7%A0%D7%93%D7%99%D7%95%D7%91%D7%99%D7%95%D7%AA-%D7%91%D7%95%D7%98%D7%99%D7%A7/",
+   "src": "tourism"
+  },
+  {
+   "cat": "אירוח וצימרים",
+   "name": "חוות כץ",
+   "desc": "יחידה משפחתית ויחידה זוגית, עם מטבח וג'קוזי.",
+   "phone": "054-2278430",
+   "link": "https://tourism.metulla.muni.il/%D7%97%D7%95%D7%95%D7%AA-%D7%9B%D7%A5/",
+   "src": "tourism"
+  },
+  {
+   "cat": "אוכל, בישול וקייטרינג",
+   "name": "שמן הזית של פאני ורוני",
+   "desc": "שמן זית מהגידול ועד המסיק, מכירה מהבית ברחוב הארזים 16.",
+   "phone": "052-2812077",
+   "link": "https://tourism.metulla.muni.il/%D7%9E%D7%98%D7%95%D7%9C%D7%94-%D7%A9%D7%9E%D7%9F-%D7%94%D7%96%D7%99%D7%AA-%D7%A9%D7%9C-%D7%A4%D7%90%D7%A0%D7%99-%D7%95%D7%A8%D7%95%D7%A0%D7%99/",
+   "src": "tourism"
+  },
+  {
+   "cat": "אוכל, בישול וקייטרינג",
+   "name": "שקד מאפים טובים",
+   "desc": "מאפיית בוטיק לעוגות ועוגיות, גם ללא גלוטן, ללא סוכר וטבעוני.",
+   "phone": "052-3967783",
+   "link": "https://tourism.metulla.muni.il/%D7%A9%D7%A7%D7%93-%D7%9E%D7%90%D7%A4%D7%99%D7%9D-%D7%98%D7%95%D7%91%D7%99%D7%9D/",
+   "src": "tourism"
+  },
+  {
+   "cat": "מסעדות ובתי קפה",
+   "name": "מסעדת בית שלום",
+   "desc": "מטבח איכרי הגליל, דרום לבנון וסוריה, בבית הקשתות ברחוב הראשונים.",
+   "phone": "053-7707845",
+   "link": "https://tourism.metulla.muni.il/%D7%9E%D7%A1%D7%A2%D7%93%D7%AA-%D7%91%D7%99%D7%AA-%D7%A9%D7%9C%D7%95%D7%9D/",
+   "src": "tourism"
+  },
+  {
+   "cat": "אטרקציות ופעילויות",
+   "name": "לטייל עם רפאל",
+   "desc": "סיורים מודרכים במטולה ובאצבע הגליל לזוגות, משפחות וקבוצות.",
+   "phone": "054-6841201",
+   "link": "https://tourism.metulla.muni.il/%D7%9C%D7%98%D7%99%D7%99%D7%9C-%D7%A2%D7%9D-%D7%A8%D7%A4%D7%90%D7%9C/",
+   "src": "tourism"
+  },
+  {
+   "cat": "אטרקציות ופעילויות",
+   "name": "ליאת לזר הפקת אירועים",
+   "desc": "הפקת חתונות ואירועים עסקיים.",
+   "phone": "050-2206045",
+   "link": "https://tourism.metulla.muni.il/%D7%9C%D7%99%D7%90%D7%AA-%D7%9C%D7%96%D7%A8-%D7%94%D7%A4%D7%A7%D7%AA-%D7%90%D7%99%D7%A8%D7%95%D7%A2%D7%99%D7%9D/",
+   "src": "tourism"
+  },
+  {
+   "cat": "אטרקציות ופעילויות",
+   "name": "ציוד לקאנטה בשטח",
+   "desc": "השכרת ציוד שטח: סככה, מזרונים, אוהלים ועוד.",
+   "phone": "058-6204809",
+   "link": "https://tourism.metulla.muni.il/%D7%A6%D7%99%D7%95%D7%93-%D7%9C%D7%A7%D7%90%D7%A0%D7%98%D7%94-%D7%91%D7%A9%D7%98%D7%97/",
+   "src": "tourism"
+  },
+  {
+   "cat": "סדנאות",
+   "name": "גאיה יוגה",
+   "desc": "יוגה ופילאטיס אישי וקבוצתי, סדנאות נשימה ואמבטיות קרח.",
+   "phone": "053-4209515",
+   "link": "https://tourism.metulla.muni.il/%D7%92%D7%90%D7%99%D7%94-%D7%99%D7%95%D7%92%D7%94/",
+   "src": "tourism"
+  },
+  {
+   "cat": "סדנאות",
+   "name": "שירלי נאוי",
+   "desc": "סדנאות אמנות עם מוזיקה, יצירה ותיאטרון לקבוצות ומשפחות.",
+   "phone": "052-2812048",
+   "link": "https://tourism.metulla.muni.il/%D7%A9%D7%99%D7%A8%D7%9C%D7%99-%D7%A0%D7%90%D7%95%D7%99/",
+   "src": "tourism"
+  },
+  {
+   "cat": "סדנאות",
+   "name": "תחיה",
+   "desc": "הרצאות וסדנאות בנושא זוגיות, שליחות וייעוד.",
+   "phone": "052-7204808",
+   "link": "https://tourism.metulla.muni.il/%D7%AA%D7%97%D7%99%D7%94-%D7%94%D7%A8%D7%A6%D7%90%D7%AA-%D7%91%D7%A0%D7%95%D7%A9%D7%90-%D7%A9%D7%9C%D7%99%D7%97%D7%95%D7%AA-%D7%95%D7%96%D7%95%D7%92%D7%99%D7%95%D7%AA/",
+   "src": "tourism"
+  }
+ ]
+}

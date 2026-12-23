@@ -328,9 +328,9 @@ function openSheet(i){
   if(it.desc)h+='<div><div class="lbl">מה מציעים</div><p>'+esc(it.desc)+'</p></div>';
   if(it.extra)h+='<div><div class="lbl">עוד פרטים</div><p>'+linkify(it.extra)+'</p></div>';
   if(it.hours)h+='<div><div class="lbl">זמינות</div><p>'+esc(it.hours)+'</p></div>';
-  if(li)h+='<div><div class="lbl">'+(li.url?"קישור":"איך עוד אפשר למצוא")+'</div><p>'+(li.url?'<a href="'+esc(li.url)+'">'+esc(li.url)+'</a>':esc(li.text))+'</p></div>';
+  if(li)h+='<div><div class="lbl">'+(li.url?"קישור":"איך עוד אפשר למצוא")+'</div><p>'+(li.url?'<a href="'+esc(li.url)+'">'+esc((()=>{try{return decodeURI(li.url)}catch(e){return li.url}})())+'</a>':esc(li.text))+'</p></div>';
   if(it.phone)h+='<div><div class="lbl">טלפון</div><p><bdi dir="ltr">'+esc(it.phone)+'</bdi></p></div>';
-  if(it.listed)h+='<p class="note"><span class="ms">info</span><span>העסק לא נרשם למאגר בעצמו. הפרטים נלקחו מהרישום הציבורי שלו בגוגל מפות.</span></p>';
+  if(it.listed)h+='<p class="note"><span class="ms">info</span><span>העסק לא נרשם למאגר בעצמו. '+(it.src==="tourism"?"הפרטים נלקחו מאתר התיירות של מועצת מטולה"+(it.phoneSrc==="google"?", והטלפון מהרישום הציבורי שלו בגוגל מפות.":"."):"הפרטים נלקחו מהרישום הציבורי שלו בגוגל מפות.")+'</span></p>';
   h+='<div class="acts">'+contacts(it)+'</div></div>';
   $("sheet").innerHTML=h;$("ov").classList.add("on");document.body.style.overflow="hidden";$("close").focus();
 }
