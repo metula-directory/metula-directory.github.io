@@ -82,6 +82,8 @@ h1 span{color:var(--green);display:block}
 .now .wk .vary{margin:2px 6px 6px;font-size:13px;color:var(--mute);line-height:1.4}
 .now .wk .gmap{display:inline-flex;align-items:center;gap:6px;margin:0 6px 8px;padding:7px 12px;border-radius:999px;background:var(--card);color:var(--green);font-weight:700;text-decoration:none;justify-self:start;border:1px solid var(--line)}
 .now .wk .gmap .ms{font-size:18px}
+.now .wk .vary a{color:var(--green);font-weight:700}
+.now .wk .labh{margin:8px 6px 2px;font-size:14px;font-weight:700;color:var(--ink,inherit)}
 .now li .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--soft);color:var(--green)}
 .now li .ic .ms{font-size:20px}
 .now li .nm{flex:1;display:grid;line-height:1.25}
@@ -370,10 +372,17 @@ function renderNow(){
   const open=[],soon=[];
   ALL.forEach(pl=>{const st=status(pl,n);if(!st)return;(st.open?open:soon).push([pl,st])});
   soon.sort((a,b)=>a[1].o-b[1].o);
-  const wk=(k,lines,top)=>'<div class="wk" id="wk'+k+'"'+(OPENK.has(k)?'':' hidden')+'>'+(top||'')+lines.map((v,i)=>'<div class="'+(i===n.d?'td':'')+(v?'':' cl')+'"><span>'+HEB[i]+(i===n.d?' (היום)':'')+'</span><span>'+(v?esc(v):'סגור')+'</span></div>').join("")+'</div>';
+  const wk=(k,lines,top,bot)=>'<div class="wk" id="wk'+k+'"'+(OPENK.has(k)?'':' hidden')+'>'+(top||'')+lines.map((v,i)=>'<div class="'+(i===n.d?'td':'')+(v?'':' cl')+'"><span>'+HEB[i]+(i===n.d?' (היום)':'')+'</span><span>'+(v?esc(v):'סגור')+'</span></div>').join("")+(bot||'')+'</div>';
+  const rng=x=>x[0]+"–"+(x[1]==="00:00"?"24:00":x[1]);
+  // second set of hours for a place (e.g. blood tests at the clinic): "lab":{label,h,note,tel}; "src"/"read" say where the hours came from
+  const labSub=pl=>pl.lab&&pl.lab.h[n.d]?' · '+esc(pl.lab.label)+' היום '+rng(pl.lab.h[n.d]):'';
+  const labBot=pl=>{let b='';const L=pl.lab;if(L){const tel=/^[0-9-]{9,12}$/.test(L.tel||'')?L.tel:'';
+    b+='<p class="labh">'+esc(L.label)+'</p>'+L.h.map((v,i)=>v?'<div class="'+(i===n.d?'td':'')+'"><span>'+HEB[i]+(i===n.d?' (היום)':'')+'</span><span>'+rng(v)+'</span></div>':'').join("");
+    if(L.note||tel)b+='<p class="vary">'+esc(L.note||'')+(tel?' <a href="tel:'+tel+'">'+tel+'</a>':'')+'</p>'}
+    if(pl.src)b+='<p class="vary">השעות לפי '+esc(pl.src)+(pl.read?', '+esc(pl.read):'')+'</p>';return b};
   const hrs=pl=>pl.h.map(x=>x?x[0]+"–"+(x[1]==="00:00"?"24:00":x[1]):"");
-  const li=(k,ic,name,sub,badge,lines,top)=>'<li class="pl" data-k="'+esc(k)+'" role="button" tabindex="0" aria-expanded="'+OPENK.has(k)+'" aria-controls="wk'+esc(k)+'"><span class="ic"><span class="ms">'+ic+'</span></span><span class="nm"><b>'+esc(name)+'</b><span>'+sub+'</span></span>'+badge+'<span class="ms chev" aria-hidden="true">expand_more</span>'+wk(k,lines,top)+'</li>';
-  const row=(pl,st)=>li(ALL.indexOf(pl),PIC[pl.type]||"storefront",pl.name,esc(pl.type)+(pl.where?' · '+esc(pl.where):'')+(pl.vary?' · השעות משתנות':''),'<span class="st'+(st.open?'':' soon')+'">'+(pl.vary?(st.open?"לפי גוגל עד "+esc(st.until):"לפי גוגל מ־"+esc(st.at)):(st.open?(st.until==="00:00"?"פתוח עד חצות":"פתוח עד "+esc(st.until)):"ייפתח ב־"+esc(st.at)))+'</span>',hrs(pl),pl.vary?'<p class="vary">'+esc(pl.vary)+'. השעות כאן לפי גוגל, ושם הן הכי מעודכנות.</p>'+(/^https:\/\/www\.google\.com\/maps\//.test(pl.maps||'')?'<a class="gmap" href="'+esc(pl.maps)+'" target="_blank" rel="noopener"><span class="ms">map</span>לשעות העדכניות בגוגל</a>':''):'');
+  const li=(k,ic,name,sub,badge,lines,top,bot)=>'<li class="pl" data-k="'+esc(k)+'" role="button" tabindex="0" aria-expanded="'+OPENK.has(k)+'" aria-controls="wk'+esc(k)+'"><span class="ic"><span class="ms">'+ic+'</span></span><span class="nm"><b>'+esc(name)+'</b><span>'+sub+'</span></span>'+badge+'<span class="ms chev" aria-hidden="true">expand_more</span>'+wk(k,lines,top,bot)+'</li>';
+  const row=(pl,st)=>li(ALL.indexOf(pl),PIC[pl.type]||"storefront",pl.name,esc(pl.type)+(pl.where?' · '+esc(pl.where):'')+(pl.vary?' · השעות משתנות':'')+labSub(pl),'<span class="st'+(st.open?'':' soon')+'">'+(pl.vary?(st.open?"לפי גוגל עד "+esc(st.until):"לפי גוגל מ־"+esc(st.at)):(st.open?(st.until==="00:00"?"פתוח עד חצות":"פתוח עד "+esc(st.until)):"ייפתח ב־"+esc(st.at)))+'</span>',hrs(pl),pl.vary?'<p class="vary">'+esc(pl.vary)+'. השעות כאן לפי גוגל, ושם הן הכי מעודכנות.</p>'+(/^https:\/\/www\.google\.com\/maps\//.test(pl.maps||'')?'<a class="gmap" href="'+esc(pl.maps)+'" target="_blank" rel="noopener"><span class="ms">map</span>לשעות העדכניות בגוגל</a>':''):'',labBot(pl));
   let h=open.length?'<ul>'+open.map(([p,s])=>row(p,s)).join("")+'</ul>':'<p class="none">כרגע הכל סגור במטולה.</p>';
   const syn=PL.synagogue,tt=(syn&&syn.t[n.d]||[]).filter(x=>{const m=x.match(/(\d\d):(\d\d)/);return m&&mins(m[1]+":"+m[2])>n.m});
   if(soon.length||tt.length){h+='<p class="sub">בהמשך היום</p><ul>'+soon.slice(0,4).map(([p,s])=>row(p,s)).join("")+(tt.length?li("syn","synagogue",syn.name,"בית כנסת",'<span class="st soon">'+esc(tt[0])+'</span>',syn.t.map(x=>(x||[]).join(" · "))):'')+'</ul>'}
@@ -381,7 +390,7 @@ function renderNow(){
 }
 $("nowList").addEventListener("click",e=>{const el=e.target.closest("li.pl");if(el&&!e.target.closest("a"))togglePl(el)});
 $("nowList").addEventListener("keydown",e=>{const el=e.target.closest("li.pl");if(el&&(e.key==="Enter"||e.key===" ")){e.preventDefault();togglePl(el)}});
-fetch("places.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{PL=d;const g=d.google||[],gn=new Set(g.map(x=>x.name));ALL=d.places.filter(x=>!gn.has(x.name)).concat(g,d.extra||[]);renderNow();setInterval(renderNow,60000)}).catch(()=>{$("nowList").innerHTML='<p class="none">לא הצלחנו לטעון את שעות הפתיחה.</p>'});
+fetch("places.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{PL=d;const g=d.google||[],gn=new Set(g.concat(d.extra||[]).map(x=>x.name));ALL=d.places.filter(x=>!gn.has(x.name)).concat(g,d.extra||[]);renderNow();setInterval(renderNow,60000)}).catch(()=>{$("nowList").innerHTML='<p class="none">לא הצלחנו לטעון את שעות הפתיחה.</p>'});
 
 Promise.all([fetch("data.json",{cache:"no-store"}).then(r=>r.json()),fetch("listed.json",{cache:"no-store"}).then(r=>r.json()).catch(()=>({items:[]}))]).then(([d,l])=>{
   const seen=new Set((d.items||[]).map(i=>i.cat+"|"+digits(i.phone)));
